@@ -1,15 +1,41 @@
-# Adjusting modded items to be built individually
+PA's main purpose is to adjust items to be built individually, so this article assumes that you are planning to do so for mod-added items.
+
+Note that this guide assumes that the reader is a player who just learned how to edit the INIs. If you are a modmaker, then the information will be still relevant, but expect a lot of unnecessary hand holding.
+
+# The `DataName`
+
+Open up the files of the mod you are adapting and find the datanames (internal name(s) that the game uses) of the item you want to make finite. The datanames can be most easily found inside Localization/XComGame.int. You can find them by looking for lines that have square brackets (what we call header lines), for example `[AssaultRifle_CG X2WeaponTemplate]`. In that case, `AssaultRifle_CG` is the dataname. The actual name the player sees will be somewhere below the header line - here, this is the dataname for the Coil Rifle from Long War 2.
+
+# What are you talking about???
+
+When talking about items in XCOM 2, there are several key terms to understanding how they are organized. First you have the actual items that you equip on your soldiers. Those can be either infinite, built individually or granted under some other special circumstances (e.g. chosen weapons after research). Then you also have the squad upgrades (which you buy in vanilla game to get the next tier of items). Internally those are called "schematics" and are also items, which you "build" in engineering, but instead of appearing in your inventory, they have special logic attached that changes (upgrades) other items.
+
+In general, the goal of Prototype Armoury is to make the actual items you equip buildable directly, while removing the schematics from the game. Plus some other associated changes.
+
+P.S. When we say "item" without clarifying, we refer to the equippable one.
+
+# One does not simply covert items to finite
+
+There are several approaches to achieving the conversion. The one usable in a specific case depends entirely on how the item is originally configured.
+
+**Auto-convert** is designed for the most common case of "buy item-specific schematic, get the items upgraded". It handles effectively everything - you just need to specify the item dataname and costs for one difficulty - and the system will preform all the required changes. The downside is that it expects a very specific configuration from the original mod and will not work (correctly) even with a slightest deviation.
+
+A slightly more **manual approach** would be specifying all of the changes that the auto-convert does explicitly, which also allows you to (slightly) modify the individual bits to account for anything out of the ordinary.
+
+Finally, **writing unrealscript** will allow you to account for anything and everything, but is obviously more complicated.
+
+P.S. If the item is directly buildable one piece at time, no changes are needed 🙂
+
+# The auto-convert
+
+Follow comments in PA's `XComStrategyTuning.ini`
+
+# Manual approach
 
 ## Step 1:
-Find the Config folder in Prototype Armoury's mod directory. Inside that, open Items folder and there open up XComInfiltration.ini and XComStrategyTuning.ini. If you are adapting a primary or secondary weapon item, you'll also need XComWeaponTuning. To better handle multiple text files at once, I highly recommend installing Notepad++.
-
-## Step 2:
-Open up the files of the mod you are adapting and find the datanames of the item you want to make finite. The location of the datanames can be most easily found inside Localization/XComGame.int. You can find them by looking for lines that have square brackets (what we call header lines), for example `[AssaultRifle_CG X2WeaponTemplate]`. In that case, AssaultRifle_CG is the dataname. The actual name the player sees will be somewhere below the header line - here, this is the dataname for the Coil Rifle from Long War 2.
-
-## Step 3:
 Inside XComStrategyTuning.ini, find the header `[PrototypeArmoury.PATemplateMods]`. Underneath it, you should see massive blocks of lines that are all similar to each other. One block consists of `+arrMakeItemBuildable=` lines. In our example, we are going to add a line to this block like so: `+arrMakeItemBuildable=(ItemName="AssaultRifle_CG")`. There's another block of different code, `+arrKillItems=`. We're going to do the same here, but this time add `_Schematic` onto the end of the dataname: `+arrKillItems=(ItemName="AssaultRifle_CG_Schematic")`. What these commands do is signal to Prototype Armoury two things; that you want the item attached to this dataname to be built in engineering and that you want the schematic attached to this dataname to die and not show up.
 
-## Step 4:
+## Step 2:
 Now this next step will vary depending on the type of the item. If it's a primary or secondary weapon, you'll need to go to XComWeaponTuning. If it's any other type of item like a grenade, medikit, or armor, you will use XComStrategyTuning again. Now that we've made the item buildable in engineering, we need to give it requirements and costs. Create a header line at the bottom of the file like so: `[AssaultRifle_CG X2WeaponTemplate]` the second part of the header depends on the type of the item. Look in your mod's XComGame.int to find the correct template type. Underneath the header, create two lines that look something like this:
 
 `Requirements=(RequiredTechs[0]="Coilguns", RequiredEngineeringScore=10, bVisibleIfPersonnelGatesNotMet=true)`
@@ -17,6 +43,3 @@ Now this next step will vary depending on the type of the item. If it's a primar
 `Costs=(ResourceCosts[0]=(ItemTemplateName="Supplies", Quantity=18), ResourceCosts[1]=(ItemTemplateName="AlienAlloy", Quantity=3), ResourceCosts[2]=(ItemTemplateName="EleriumDust", Quantity=3))`
 
 The exact values of the resources will depend on your personal preference. I like to take the original cost of the item and divide by 6. Hopefully the mod you're adapting will have its schematic costs and tech requirements somewhere in its config files so you can copy and paste into here, but that's far from guaranteed. You may need to dig around the script files.
-
-## Conclusion
-That's basically it, you just need to repeat steps 2 to 5 with every item you wish to adapt. The hardest part is finding the correct datanames for everything, which requires a bunch of research of the mod you're adapting. Best of luck!
