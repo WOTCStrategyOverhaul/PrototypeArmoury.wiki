@@ -18,8 +18,5 @@ Now this next step will vary depending on the type of the item. If it's a primar
 
 The exact values of the resources will depend on your personal preference. I like to take the original cost of the item and divide by 6. Hopefully the mod you're adapting will have its schematic costs and tech requirements somewhere in its config files so you can copy and paste into here, but that's far from guaranteed. You may need to dig around the script files.
 
-## Step 5:
-See `Configuring infiltration values` section.
-
 ## Conclusion
 That's basically it, you just need to repeat steps 2 to 5 with every item you wish to adapt. The hardest part is finding the correct datanames for everything, which requires a bunch of research of the mod you're adapting. Best of luck!
