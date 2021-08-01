@@ -32,6 +32,8 @@ As mentioned before, the localization `XComGame.int` file will be your best frie
 
 The best option is for you to make a dedicated bridge mod where you will be placing those config files. If you can't/don't know how to do that, then you can edit the files in PA or the mod you are adapting, but if the respective mod is ever updated, you risk your changes being overwritten (which would be bad, especially in the middle of a campaign). However, updates won't override files which the original mod doesn't have, so you can create a subfolder and put your files there. **Important**: while the name of the subfolder is irrelevant (although it's a good idea to limit to only English letters, numbers and underscores) the filename (`XComStrategyTuning.ini` and `XComWeaponTuning.ini`) must match exactly, otherwise the game will never even load your "instructions".
 
+Regardless of which exact files you are editing, it's a good idea to always keep PA's `XComStrategyTuning.ini` and `XComWeaponTuning.ini` open as well configs of other bridge mods - referencing an existing working example will help you produce the correct configs of your own.
+
 P.S. Since you will need to work with multiple files, Notepad++ is highly recommended.
 
 # The auto-convert
