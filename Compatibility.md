@@ -6,7 +6,7 @@ Note that this guide assumes that the reader is a player who just learned how to
 
 Open up the files of the mod you are adapting and find the datanames (internal name(s) that the game uses) of the item you want to make finite. The datanames can be most easily found inside Localization/XComGame.int. You can find them by looking for lines that have square brackets (what we call header lines), for example `[AssaultRifle_CG X2WeaponTemplate]`. In that case, `AssaultRifle_CG` is the dataname. The actual name the player sees will be somewhere below the header line - here, this is the dataname for the Coil Rifle from Long War 2.
 
-# What are you talking about???
+# What are you talking about?
 
 When talking about items in XCOM 2, there are several key terms to understanding how they are organized. First you have the actual items that you equip on your soldiers. Those can be either infinite, built individually or granted under some other special circumstances (e.g. chosen weapons after research). Then you also have the squad upgrades (which you buy in vanilla game to get the next tier of items). Internally those are called "schematics" and are also items, which you "build" in engineering, but instead of appearing in your inventory, they have special logic attached that changes (upgrades) other items.
 
@@ -14,17 +14,25 @@ In general, the goal of Prototype Armoury is to make the actual items you equip 
 
 P.S. When we say "item" without clarifying, we refer to the equippable one.
 
-# One does not simply covert items to finite
+# One does not simply make items finite
 
 There are several approaches to achieving the conversion. The one usable in a specific case depends entirely on how the item is originally configured.
 
-**Auto-convert** is designed for the most common case of "buy item-specific schematic, get the items upgraded". It handles effectively everything - you just need to specify the item dataname and costs for one difficulty - and the system will preform all the required changes. The downside is that it expects a very specific configuration from the original mod and will not work (correctly) even with a slightest deviation.
+**Auto-convert** is designed for the most common case of "buy item-specific schematic, get the items upgraded". It handles effectively everything - you just need to specify the item dataname and costs for one difficulty - and the system will preform all the required changes. The downside is that it expects a very specific configuration from the original mod and will not work (correctly) even with a slightest deviation. Perhaps the most important requirement is for the schematic to be named the same way as the actual item + `_Schematic` suffix. This means that, for example, items that upgrade when you buy a base game schematic *are not* suitable for the auto-convert.
 
 A slightly more **manual approach** would be specifying all of the changes that the auto-convert does explicitly, which also allows you to (slightly) modify the individual bits to account for anything out of the ordinary.
 
 Finally, **writing unrealscript** will allow you to account for anything and everything, but is obviously more complicated.
 
 P.S. If the item is directly buildable one piece at time, no changes are needed 🙂
+
+# The files
+
+As mentioned before, the localization `XComGame.int` file will be your best friend in finding the datanames of the items you want to change. However, the actual changes will not go there - they will need to go into `XComStrategyTuning.ini` (and `XComWeaponTuning.ini`, if you are adapting a primary or secondary weapon item).
+
+The best option is for you to make a dedicated bridge mod where you will be placing those config files. If you can't/don't know how to do that, then you can edit the files in PA or the mod you are adapting, but if the respective mod is ever updated, you risk your changes being overwritten (which would be bad, especially in the middle of a campaign). However, updates won't override files which the original mod doesn't have, so you can create a subfolder and put your files there. **Important**: while the name of the subfolder is irrelevant (although it's a good idea to limit to only English letters, numbers and underscores) the filename (`XComStrategyTuning.ini` and `XComWeaponTuning.ini`) must match exactly, otherwise the game will never even load your "instructions".
+
+P.S. Since you will need to work with multiple files, Notepad++ is highly recommended.
 
 # The auto-convert
 
