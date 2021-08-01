@@ -6,7 +6,7 @@ Note that this guide assumes that the reader is a player who just learned how to
 
 Open up the files of the mod you are adapting and find the datanames (internal name(s) that the game uses) of the item you want to make finite. The datanames can be most easily found inside Localization/XComGame.int. You can find them by looking for lines that have square brackets (what we call header lines), for example `[AssaultRifle_CG X2WeaponTemplate]`. In that case, `AssaultRifle_CG` is the dataname. The actual name the player sees will be somewhere below the header line - here, this is the dataname for the Coil Rifle from Long War 2.
 
-# What are you talking about?
+# Items, items everywhere
 
 When talking about items in XCOM 2, there are several key terms to understanding how they are organized. First you have the actual items that you equip on your soldiers. Those can be either infinite, built individually or granted under some other special circumstances (e.g. chosen weapons after research). Then you also have the squad upgrades (which you buy in vanilla game to get the next tier of items). Internally those are called "schematics" and are also items, which you "build" in engineering, but instead of appearing in your inventory, they have special logic attached that changes (upgrades) other items.
 
