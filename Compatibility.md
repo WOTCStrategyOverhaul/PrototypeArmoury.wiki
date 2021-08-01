@@ -44,19 +44,29 @@ Follow comments in PA's `XComStrategyTuning.ini`
 
 ## Removing the schematic
 
+First, we need to remove the schematic. To do that, the following is required in `XComStrategyTuning.ini`
+
+```ini
+[PrototypeArmoury.PATemplateMods]
++arrKillItems=(ItemName="{SchematicName}")
+```
+
+Replace `{SchematicName}` with the dataname of the schematic. Usually it's the same as the dataname of the equipable item plus a `_Schematic` suffix
+
 ## Making the item directly buildable
+
+`XComStrategyTuning.ini`:
+
+```ini
+[PrototypeArmoury.PATemplateMods]
++arrMakeItemBuildable=(ItemName="{DataName}")
+```
+
+Replace `{DataName}` with the name of the equipable item.
 
 ## Costs and requirements
 
-### Difficulty variants
-
-## Black market
-
-## Step 1:
-Inside XComStrategyTuning.ini, find the header `[PrototypeArmoury.PATemplateMods]`. Underneath it, you should see massive blocks of lines that are all similar to each other. One block consists of `+arrMakeItemBuildable=` lines. In our example, we are going to add a line to this block like so: `+arrMakeItemBuildable=(ItemName="AssaultRifle_CG")`. There's another block of different code, `+arrKillItems=`. We're going to do the same here, but this time add `_Schematic` onto the end of the dataname: `+arrKillItems=(ItemName="AssaultRifle_CG_Schematic")`. What these commands do is signal to Prototype Armoury two things; that you want the item attached to this dataname to be built in engineering and that you want the schematic attached to this dataname to die and not show up.
-
-## Step 2:
-Now this next step will vary depending on the type of the item. If it's a primary or secondary weapon, you'll need to go to XComWeaponTuning. If it's any other type of item like a grenade, medikit, or armor, you will use XComStrategyTuning again. Now that we've made the item buildable in engineering, we need to give it requirements and costs. Create a header line at the bottom of the file like so: `[AssaultRifle_CG X2WeaponTemplate]` the second part of the header depends on the type of the item. Look in your mod's XComGame.int to find the correct template type. Underneath the header, create two lines that look something like this:
+Now this next step will vary depending on the type of the item. If it's a primary or secondary weapon, you'll need to go to `XComWeaponTuning.ini`. If it's any other type of item like a grenade, medikit, or armor, you will use `XComStrategyTuning.ini` again. Now that we've made the item buildable in engineering, we need to give it requirements and costs. Create a header line at the bottom of the file like so: `[AssaultRifle_CG X2WeaponTemplate]` the second part of the header depends on the type of the item. Look in your mod's `XComGame.int` to find the correct template type. Underneath the header, create two lines that look something like this:
 
 ```ini
 Requirements=(RequiredTechs[0]="Coilguns", RequiredEngineeringScore=10, bVisibleIfPersonnelGatesNotMet=true)
@@ -65,6 +75,21 @@ Costs=(ResourceCosts[0]=(ItemTemplateName="Supplies", Quantity=18), ResourceCost
 ```
 
 The exact values of the resources will depend on your personal preference. I like to take the original cost of the item and divide by 6. Hopefully the mod you're adapting will have its schematic costs and tech requirements somewhere in its config files so you can copy and paste into here, but that's far from guaranteed. You may need to dig around the script files.
+
+### Difficulty variants
+
+TODO
+
+## Black market
+
+Since the items originally were infinite, there was no point to selling them on the Black Market. Now they are individual, so it's a good idea to set the price that the BM will pay for them in `XComStrategyTuning.ini`:
+
+```ini
+[PrototypeArmoury.PATemplateMods]
++arrTradingPostModifiers=(ItemName="{DataName}", NewValue={Price})
+```
+
+Replace `{DataName}` with the name of the equipable item. Replace `{Price}` with a whole number (positive integer), e.g. `10`
 
 # Conclusion
 
