@@ -42,6 +42,16 @@ Follow comments in PA's `XComStrategyTuning.ini`
 
 # Manual approach
 
+## Removing the schematic
+
+## Making the item directly buildable
+
+## Costs and requirements
+
+### Difficulty variants
+
+## Black market
+
 ## Step 1:
 Inside XComStrategyTuning.ini, find the header `[PrototypeArmoury.PATemplateMods]`. Underneath it, you should see massive blocks of lines that are all similar to each other. One block consists of `+arrMakeItemBuildable=` lines. In our example, we are going to add a line to this block like so: `+arrMakeItemBuildable=(ItemName="AssaultRifle_CG")`. There's another block of different code, `+arrKillItems=`. We're going to do the same here, but this time add `_Schematic` onto the end of the dataname: `+arrKillItems=(ItemName="AssaultRifle_CG_Schematic")`. What these commands do is signal to Prototype Armoury two things; that you want the item attached to this dataname to be built in engineering and that you want the schematic attached to this dataname to die and not show up.
 
