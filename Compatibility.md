@@ -1,6 +1,6 @@
 PA's main purpose is to adjust items to be built individually, so this article assumes that you are planning to do so for mod-added items.
 
-Note that this guide assumes that the reader is a player who just learned how to edit the INIs. If you are a modmaker, then the information will be still relevant, but expect a lot of unnecessary hand holding.
+Note that this guide assumes that the reader is a player who just learned how to edit the INIs. If you are a modmaker, then the information will be still relevant, but expect a lot of unnecessary hand holding. Also make sure to check the chapter at the end.
 
 # The `DataName`
 
@@ -46,8 +46,18 @@ Inside XComStrategyTuning.ini, find the header `[PrototypeArmoury.PATemplateMods
 ## Step 2:
 Now this next step will vary depending on the type of the item. If it's a primary or secondary weapon, you'll need to go to XComWeaponTuning. If it's any other type of item like a grenade, medikit, or armor, you will use XComStrategyTuning again. Now that we've made the item buildable in engineering, we need to give it requirements and costs. Create a header line at the bottom of the file like so: `[AssaultRifle_CG X2WeaponTemplate]` the second part of the header depends on the type of the item. Look in your mod's XComGame.int to find the correct template type. Underneath the header, create two lines that look something like this:
 
-`Requirements=(RequiredTechs[0]="Coilguns", RequiredEngineeringScore=10, bVisibleIfPersonnelGatesNotMet=true)`
+```ini
+Requirements=(RequiredTechs[0]="Coilguns", RequiredEngineeringScore=10, bVisibleIfPersonnelGatesNotMet=true)`
 
-`Costs=(ResourceCosts[0]=(ItemTemplateName="Supplies", Quantity=18), ResourceCosts[1]=(ItemTemplateName="AlienAlloy", Quantity=3), ResourceCosts[2]=(ItemTemplateName="EleriumDust", Quantity=3))`
+Costs=(ResourceCosts[0]=(ItemTemplateName="Supplies", Quantity=18), ResourceCosts[1]=(ItemTemplateName="AlienAlloy", Quantity=3), ResourceCosts[2]=(ItemTemplateName="EleriumDust", Quantity=3))
+```
 
 The exact values of the resources will depend on your personal preference. I like to take the original cost of the item and divide by 6. Hopefully the mod you're adapting will have its schematic costs and tech requirements somewhere in its config files so you can copy and paste into here, but that's far from guaranteed. You may need to dig around the script files.
+
+# Conclusion
+
+TODO: repeat diff items, link to ci wiki for infil values
+
+# A note for mod authors
+
+PA's (and CI's) config structure was designed in a way that would support including it directly into the original mod (which introduces the items) and take effect only when PA is loaded - that way you don't need to branch your code into "vanilla version" and "PA version". Furthermore, we discourage against checking for presence of PA and implementing a manual code change of items to individual build since that would miss out on the global cost multipliers system which automatically adjust the costs for cases when CI is in use and for cases when it's not. For details see https://github.com/WOTCStrategyOverhaul/PrototypeArmoury/blob/0f608dc3740dd3469a671c32d8db799e380654c3/PrototypeArmoury/Config/Items/XComStrategyTuning.ini#L27-L53
