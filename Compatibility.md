@@ -47,7 +47,7 @@ Inside XComStrategyTuning.ini, find the header `[PrototypeArmoury.PATemplateMods
 Now this next step will vary depending on the type of the item. If it's a primary or secondary weapon, you'll need to go to XComWeaponTuning. If it's any other type of item like a grenade, medikit, or armor, you will use XComStrategyTuning again. Now that we've made the item buildable in engineering, we need to give it requirements and costs. Create a header line at the bottom of the file like so: `[AssaultRifle_CG X2WeaponTemplate]` the second part of the header depends on the type of the item. Look in your mod's XComGame.int to find the correct template type. Underneath the header, create two lines that look something like this:
 
 ```ini
-Requirements=(RequiredTechs[0]="Coilguns", RequiredEngineeringScore=10, bVisibleIfPersonnelGatesNotMet=true)`
+Requirements=(RequiredTechs[0]="Coilguns", RequiredEngineeringScore=10, bVisibleIfPersonnelGatesNotMet=true)
 
 Costs=(ResourceCosts[0]=(ItemTemplateName="Supplies", Quantity=18), ResourceCosts[1]=(ItemTemplateName="AlienAlloy", Quantity=3), ResourceCosts[2]=(ItemTemplateName="EleriumDust", Quantity=3))
 ```
