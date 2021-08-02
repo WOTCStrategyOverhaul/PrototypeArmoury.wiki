@@ -109,8 +109,9 @@ Replace `{DataName}` with the name of the equippable item. Replace `{Price}` wit
 
 # Conclusion
 
-TODO: will need to do this for each item to be converted
-TODO: for full SO bridge also need infil values, link
+That's basically it, you just need to repeat the process for every item you wish to adapt. Note that different items introduced by the same mod could be setup differently, so a different approach might be needed for each one.
+
+If you want to make a full Strategy Overhaul bridge, you should also [configure the infiltration values for Covert Infiltration](https://github.com/WOTCStrategyOverhaul/CovertInfiltration/wiki/Compatibility-(Technical)#configuring-infiltration-values).
 
 # A note for mod authors
 
